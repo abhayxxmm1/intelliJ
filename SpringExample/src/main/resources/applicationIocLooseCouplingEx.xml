@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+        http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!-- bean definitions here -->
+    <bean id="userDataBaseProvider" class="com.ioc.coupling.UserDataBaseProvider">
+    </bean>
+
+    <bean id="newDBProvider" class="com.ioc.coupling.NewDataBaseProvider">
+    </bean>
+
+    <bean id="webServiceDataProvider" class="com.ioc.coupling.WebServiceDataProvider">
+    </bean>
+    <bean id="userManagerWithUserDataBaseProvider" class="com.ioc.coupling.UserManager">
+        <constructor-arg ref="userDataBaseProvider" />
+    </bean>
+    <bean id="userManagerWithNewDBProvider" class="com.ioc.coupling.UserManager">
+        <constructor-arg ref="newDBProvider" />
+    </bean>
+    <bean id="userManagerWithWebSerrviceDataProvider" class="com.ioc.coupling.UserManager">
+        <constructor-arg ref="webServiceDataProvider" />
+    </bean>
+
+</beans>
